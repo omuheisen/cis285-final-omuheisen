@@ -1,0 +1,48 @@
+@startuml
+title F3 Monthly Budget (proposed)
+
+actor "Group user" as User
+participant "Stats page\nMonthly budget card" as UI
+participant "tRPC\ngroups.stats" as RPC
+participant "Prisma Client\nvia data helpers" as Prisma
+database "PostgreSQL" as DB
+
+group Load Stats (initial load and refresh)
+  User -> UI : Opens Stats
+  UI -> RPC : overview(groupId, existing range filters)
+  RPC -> Prisma : Read group and group expenses
+  Prisma -> DB : Read Group and Expense records
+  DB --> Prisma : Group budget and expense data
+  Prisma --> RPC : Group and expenses
+  RPC -> RPC : Calculate current UTC month spending\nfrom all group expenses, excluding reimbursements
+  RPC --> UI : Existing stats and monthly budget summary
+  UI -> UI : Show spending and budget\nHighlight if spending > budget
+end
+
+group Set or update budget
+  User -> UI : Enters a budget and selects Save
+  UI -> RPC : setMonthlyBudget(groupId, amountMinor)
+  RPC -> RPC : Validate input with Zod
+  alt Invalid input
+    RPC --> UI : Validation error
+    UI --> User : Show error and retain last saved budget
+  else Valid input
+    RPC -> Prisma : Update only Group.monthlyBudgetMinor
+    Prisma -> DB : Update Group by ID
+    alt Group updated
+      DB --> Prisma : Updated value
+      Prisma --> RPC : Saved amount
+      RPC --> UI : Success
+      UI -> RPC : Invalidate and refetch overview for this group
+      ref over UI, DB : Reload the Stats data as above
+      UI --> User : Show saved budget and comparison
+    else Update fails
+      DB --> Prisma : Update rejected or no matching group
+      Prisma --> RPC : Update error
+      RPC --> UI : Save error
+      UI --> User : Show error and retain last saved budget
+    end
+  end
+end
+
+@enduml
