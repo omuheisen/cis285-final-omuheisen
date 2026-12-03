@@ -172,3 +172,13 @@ Replayed the unchanged post-create seed guard with `pipefail` against the isolat
 ## Final project pull request
 
 Pull request #1 was created from `feature/omuheisen-final` into `main`. Before the documentation follow-up, GitHub reported that the CI check passed for commit `8aae57194fd1166ad9a7a59859fc5882694fdf6c` and that the pull request was mergeable with no conflicts. [Pull request #1](https://github.com/omuheisen/cis285-final-omuheisen/pull/1)
+
+## Fresh Codespace verification on main
+
+After pull request #1 was merged, Omar Muheisen manually tested F3 in a newly created Codespace named **jubilant potato** on `main`. The initial blank browser page was resolved and the application loaded successfully.
+
+- The seeded demo showed $620 spent against a $500 budget, with a red $120 over-budget warning.
+- Saving a $700 budget removed the warning.
+- Restoring the $500 budget brought back the $120 warning.
+
+The fresh Codespace check passed. The earlier Playwright regression results remain four failed cases and five unrun cases.
