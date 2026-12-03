@@ -2,6 +2,7 @@ import { getBalances } from './balances'
 import {
   calculateShare,
   filterExpensesByDateRange,
+  getCurrentMonthSpending,
   getExpensesByCategory,
   getExpensesByMonth,
   getRecurringSpending,
@@ -13,7 +14,7 @@ import {
   getTotalGroupSpending,
 } from './totals'
 
-type Expense = Parameters<typeof getTotalGroupSpending>[0][number]
+type Expense = Parameters<typeof getSpendingOverTime>[0][number]
 type SplitMode = Expense['splitMode']
 
 const SPLIT_MODES: SplitMode[] = [
@@ -521,5 +522,38 @@ describe('getSpendingByParticipant shares', () => {
     expect(result.reduce((sum, { share }) => sum + share, 0)).toBe(
       getTotalGroupSpending(expenses),
     )
+  })
+})
+
+describe('getCurrentMonthSpending', () => {
+  it('uses UTC month boundaries and counts only non-reimbursement spending', () => {
+    const expenses = [
+      { date: '2024-01-31', amount: 10_000 },
+      { date: '2024-02-01', amount: 42_000 },
+      { date: '2024-02-29', amount: 20_000 },
+      { date: '2024-02-15', amount: -1_000 },
+      { date: '2024-02-15', amount: 8_000, isReimbursement: true },
+      { date: '2024-03-01', amount: 10_000 },
+    ].map(({ date, amount, isReimbursement = false }) => ({
+      expenseDate: new Date(date),
+      amount,
+      isReimbursement,
+    }))
+
+    const result = getCurrentMonthSpending(
+      expenses,
+      new Date('2024-02-01T00:00:00Z'),
+    )
+
+    expect(result).toEqual({ month: '2024-02', spendingMinor: 61_000 })
+    expect(result.spendingMinor).toBeGreaterThan(50_000)
+  })
+
+  it('returns zero spending when the current month has no expenses', () => {
+    const expenses = [makeExpense({ amount: 50_000 })]
+    expect(getCurrentMonthSpending(expenses, new Date('2025-01-01'))).toEqual({
+      month: '2025-01',
+      spendingMinor: 0,
+    })
   })
 })
