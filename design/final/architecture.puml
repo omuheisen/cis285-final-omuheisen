@@ -1,0 +1,40 @@
+@startuml
+title Spliit existing application
+left to right direction
+skinparam componentStyle rectangle
+
+node "Browser" as Browser {
+  component "React client components\nCreateExpenseForm, ExpenseForm, group views" as ReactUI
+  component "tRPC React Query client\nsrc/trpc/client.tsx" as Client
+}
+
+node "Next.js application" {
+  component "App Router pages and layouts\nsrc/app" as Pages
+  component "tRPC HTTP route\n/api/trpc/[trpc]" as Route
+  component "tRPC routers and procedures\nsrc/trpc/routers" as API
+  component "Server data and recurrence logic\nsrc/lib/api.ts, src/lib/recurrence.ts" as Data
+  component "Prisma Client + PrismaPg\nsrc/lib/prisma.ts" as Prisma
+}
+
+package "Shared TypeScript modules (imported where used)" {
+  component "Zod validation\nsrc/lib/schemas.ts" as Validation
+  component "Split and reporting calculations\nsrc/lib/shares.ts, balances.ts, totals.ts, monthly-spending.ts" as Calculations
+}
+
+database "PostgreSQL" as Postgres
+
+Browser --> Pages : requests app pages
+Pages ..> ReactUI : renders client components
+Pages ..> Data : cached group lookup for metadata
+ReactUI --> Client : query and mutation hooks
+Client --> Route : batched HTTP / SuperJSON
+Route --> API : dispatches to appRouter
+ReactUI ..> Validation : form resolver
+ReactUI ..> Calculations : split preview and charts
+API ..> Validation : procedure input checks
+API ..> Calculations : balances and stats
+API --> Data : calls data helpers
+Data --> Prisma : reads and writes
+Prisma --> Postgres : SQL via pg adapter
+
+@enduml

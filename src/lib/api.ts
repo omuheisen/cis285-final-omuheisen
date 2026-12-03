@@ -396,6 +396,17 @@ export async function updateGroup(
   })
 }
 
+export async function updateMonthlyBudget(
+  groupId: string,
+  amountMinor: number,
+) {
+  return prisma.group.update({
+    where: { id: groupId },
+    data: { monthlyBudgetMinor: amountMinor },
+    select: { monthlyBudgetMinor: true },
+  })
+}
+
 export async function getGroup(groupId: string) {
   return prisma.group.findUnique({
     where: { id: groupId },

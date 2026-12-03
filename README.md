@@ -1,3 +1,39 @@
+# CIS 285 Final Project
+
+**Student:** Omar Muheisen
+
+**Feature:** F3 — Monthly Budget
+
+Each group can set or update one monthly budget on the Stats page. The card compares that budget with the current UTC month's spending in the group's currency. It excludes reimbursements and displays a red warning with the amount over budget.
+
+## Open the demo in a fresh Codespace
+
+1. Once the feature is on `main`, open this repository on GitHub and select **main → Code → Codespaces → Create codespace on main**.
+2. Wait for setup to finish. The existing startup script applies the Prisma migrations, generates Prisma Client, and runs `npm run seed:demo` automatically.
+3. Open port **3000** from the Codespace **Ports** tab. In the forwarded app, navigate to `/groups/final-demo` and select **Stats**.
+
+## Test the budget
+
+1. Confirm that the demo shows **$620.00 spent / $500.00 budget** with a red **$120.00 over budget** warning. The $80 reimbursement is excluded from the $620.00 total.
+2. Enter `700` and select **Save**. The warning should disappear.
+3. Enter `0` and select **Save**. A validation error should appear and the saved budget should remain $700.00.
+4. Enter `500`, select **Save**, and refresh. The $500.00 budget and $120.00 warning should return.
+
+## Test results
+
+- `npm test` passed **548 tests across 46 suites**, with zero failures. The feature added 19 cases run in both Jest time-zone configurations. `npm run check-types` passed.
+- Omar Muheisen manually verified all five budget checks in Safari, including save and reload persistence, validation, and reimbursement exclusion.
+- The existing startup sequence was checked for seed compatibility. The migration and seed were exercised on an empty PostgreSQL database, and a fresh app process served the demo. Provisioning an actual fresh Codespace on `main` remains pending.
+- A separate Chromium regression run had four navigation failures and five unrun cases.
+
+See the [feature plan and detailed test results](docs/final/feature-plan.md).
+
+Credit goes to Sebastien Castiel and the contributors to the original MIT-licensed [Spliit project](https://github.com/spliit-app/spliit).
+
+**Pull request:** [#1](https://github.com/omuheisen/cis285-final-omuheisen/pull/1)
+
+---
+
 # CIS 285 Final Project Starter (Spliit)
 
 This repository is the **starter template** for the CIS 285 Software Engineering Tools final project at the University of Michigan–Dearborn. It contains [Spliit](https://github.com/spliit-app/spliit) (MIT License, by Sebastien Castiel and contributors), copied from upstream commit [`f293974`](https://github.com/spliit-app/spliit/commit/f293974bb3f0da063c1ced76a4abeb48eddee1e3) (Nov 12, 2026), plus a dev container set up for GitHub Codespaces.
