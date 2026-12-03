@@ -23,7 +23,7 @@ Each group can set or update one monthly budget on the Stats page. The card comp
 
 - `npm test` passed **548 tests across 46 suites**, with zero failures. The feature added 19 cases run in both Jest time-zone configurations. `npm run check-types` passed.
 - Omar Muheisen manually verified all five budget checks in Safari, including save and reload persistence, validation, and reimbursement exclusion.
-- The existing startup sequence was checked for seed compatibility. The migration and seed were exercised on an empty PostgreSQL database, and a fresh app process served the demo. Provisioning an actual fresh Codespace on `main` remains pending.
+- Omar Muheisen verified the demo in a newly created Codespace named **jubilant potato** on `main` after pull request #1 was merged. The initial blank page cleared and the app loaded. The demo showed $620 spent against a $500 budget with a red $120 warning. Saving $700 removed the warning, and restoring $500 brought it back.
 - A separate Chromium regression run had four navigation failures and five unrun cases.
 
 See the [feature plan and detailed test results](docs/final/feature-plan.md).
