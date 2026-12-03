@@ -168,3 +168,7 @@ Omar Muheisen reported these results after testing the Stats page at `/groups/fi
 Added the Safari results to the feature plan and prepended the final project guide to the README. Verified that the existing Codespace post-create script recognizes `seed:demo` and calls it after the npm lifecycle applies migrations and generates Prisma Client. Fresh Codespace provisioning on `main` and the incomplete Playwright regression cases retain their previous statuses. The original README text and LICENSE were preserved.
 
 Replayed the unchanged post-create seed guard with `pipefail` against the isolated PostgreSQL database. Both discovery commands exited 0 and the seed ran successfully. npm printed a diagnostic-log notice during script discovery, and the guard still proceeded to the seed.
+
+## Final project pull request
+
+Pull request #1 was created from `feature/omuheisen-final` into `main`. Before the documentation follow-up, GitHub reported that the CI check passed for commit `8aae57194fd1166ad9a7a59859fc5882694fdf6c` and that the pull request was mergeable with no conflicts. [Pull request #1](https://github.com/omuheisen/cis285-final-omuheisen/pull/1)

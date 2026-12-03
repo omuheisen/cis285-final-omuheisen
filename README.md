@@ -30,7 +30,7 @@ See the [feature plan and detailed test results](docs/final/feature-plan.md).
 
 Credit goes to Sebastien Castiel and the contributors to the original MIT-licensed [Spliit project](https://github.com/spliit-app/spliit).
 
-**Pull request:** To be added after the PR is created.
+**Pull request:** [#1](https://github.com/omuheisen/cis285-final-omuheisen/pull/1)
 
 ---
 
